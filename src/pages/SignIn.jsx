@@ -1,6 +1,6 @@
-import React from "react";
+import React, { useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-
+import axios from "axios";
 import element1 from "../../public/Images/element-01.png";
 import element2 from "../../public/Images/element-02.png";
 import element3 from "../../public/Images/element-03.png";
@@ -12,6 +12,35 @@ import { Link } from "react-router-dom";
 import { faHome } from "@fortawesome/free-regular-svg-icons";
 
 const SignIn = () => {
+  const [formData, setFormData] = useState({
+    email: "",
+    password: "",
+  });
+
+  const handleChange = (e) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value,
+    });
+  };
+
+  const handleSubmitLogin = async (e) => {
+    e.preventDefault();
+    try {
+      const res = await axios.post("http://localhost:3000/api/user/login", {
+        email: formData.email,
+        password: formData.password,
+      });
+
+      console.log(res.data);
+      alert("SingIn thành công!");
+
+      localStorage.setItem("token", res.data.token); //Lưu token
+    } catch (error) {
+      console.log(error);
+      alert("Email hoặc Password sai");
+    }
+  };
   return (
     <>
       <div className="section-banner bg-[#f3f9ff] h-[400px] py-[50px] lg:py-[90px] flex flex-col justify-center items-center relative">
@@ -69,8 +98,9 @@ const SignIn = () => {
         {/* Form Section */}
         <div className="lg:w-1/2 w-full">
           <form
-            action=""
-            method="post"
+            onSubmit={handleSubmitLogin}
+            // action=""
+            // method="post"
             className="w-full bg-[#f3f9ff] border border-[#ebecef] p-10 rounded-2xl shadow-sm"
           >
             <h2 className="text-[#222e48] text-2xl lg:text-4xl font-semibold pb-2">
@@ -86,6 +116,7 @@ const SignIn = () => {
                 Enter Email ID
               </label>
               <input
+                onChange={handleChange}
                 type="email"
                 placeholder="Enter your email..."
                 required
@@ -99,6 +130,7 @@ const SignIn = () => {
                 Enter Your Password
               </label>
               <input
+                onChange={handleChange}
                 type="password"
                 placeholder="Enter your password..."
                 required

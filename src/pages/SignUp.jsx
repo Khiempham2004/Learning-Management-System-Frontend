@@ -1,8 +1,9 @@
-import React from "react";
+import React, { useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { faHome } from "@fortawesome/free-regular-svg-icons";
 
+import axios from "axios";
 import element1 from "../../public/Images/element-01.png";
 import element2 from "../../public/Images/element-02.png";
 import element3 from "../../public/Images/element-03.png";
@@ -11,6 +12,47 @@ import element5 from "../../public/Images/element-05.png";
 import learningImage from "../../public/Images/learning_image.png";
 
 const SignUp = () => {
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    password: "",
+    confirmPassword: "",
+    role: "",
+  });
+  console.log("formData", formData);
+
+  const navigate = useNavigate("");
+
+  const handleChange = (event) => {
+    setFormData({
+      ...formData,
+      [event.target.name]: event.target.value,
+    });
+  };
+
+  const handleSubmitApi = async (e) => {
+    e.preventDefault();
+
+    if (formData.password !== formData.confirmPassword) {
+      alert("Password khong khop!");
+      return;
+    }
+    try {
+      const res = await axios.post("http://localhost:3000/api/user/register", {
+        name: formData.name,
+        email: formData.email,
+        password: formData.password,
+        confirmPassword: formData.confirmPassword,
+      });
+      alert("SingUp tạo tài khoản thành công!");
+      navigate("/signin");
+      console.log(res.data);
+    } catch (error) {
+      console.log(error);
+      alert("SingUp tạo tài khoản thất bại!");
+    }
+  };
+
   return (
     <>
       {/* Banner */}
@@ -34,12 +76,36 @@ const SignUp = () => {
         </ul>
 
         {/* Decorative Shapes */}
-        <img src={element1} alt="shape" className="absolute left-30 top-30 hidden md:block" />
-        <img src={element2} alt="shape" className="absolute left-20 top-60 hidden md:block" />
-        <img src={element3} alt="shape" className="absolute right-96 bottom-10 hidden lg:block" />
-        <img src={element4} alt="shape" className="absolute right-30 bottom-30 hidden lg:block" />
-        <img src={element5} alt="shape" className="absolute right-30 top-70 w-[20px] h-[20px] hidden sm:flex" />
-        <img src={element5} alt="shape" className="absolute left-10 bottom-50 w-[25px] h-[25px] hidden sm:flex" />
+        <img
+          src={element1}
+          alt="shape"
+          className="absolute left-30 top-30 hidden md:block"
+        />
+        <img
+          src={element2}
+          alt="shape"
+          className="absolute left-20 top-60 hidden md:block"
+        />
+        <img
+          src={element3}
+          alt="shape"
+          className="absolute right-96 bottom-10 hidden lg:block"
+        />
+        <img
+          src={element4}
+          alt="shape"
+          className="absolute right-30 bottom-30 hidden lg:block"
+        />
+        <img
+          src={element5}
+          alt="shape"
+          className="absolute right-30 top-70 w-[20px] h-[20px] hidden sm:flex"
+        />
+        <img
+          src={element5}
+          alt="shape"
+          className="absolute left-10 bottom-50 w-[25px] h-[25px] hidden sm:flex"
+        />
       </div>
 
       {/* Sign Up Section */}
@@ -47,6 +113,7 @@ const SignUp = () => {
         {/* Form Section */}
         <div className="lg:w-1/2 w-full">
           <form
+            onSubmit={handleSubmitApi}
             action=""
             method="post"
             className="w-full bg-[#f3f9ff] border border-[#ebecef] p-10 rounded-2xl shadow-sm"
@@ -64,6 +131,8 @@ const SignUp = () => {
                 Full Name
               </label>
               <input
+                onChange={handleChange}
+                // value={formData.name}
                 type="text"
                 placeholder="Enter your name..."
                 required
@@ -77,6 +146,8 @@ const SignUp = () => {
                 Email Address
               </label>
               <input
+                onChange={handleChange}
+                // value={formData.email}
                 type="email"
                 placeholder="Enter your email..."
                 required
@@ -90,6 +161,8 @@ const SignUp = () => {
                 Password
               </label>
               <input
+                onChange={handleChange}
+                // value={formData.password}
                 type="password"
                 placeholder="Enter your password..."
                 required
@@ -103,6 +176,8 @@ const SignUp = () => {
                 Confirm Password
               </label>
               <input
+                onChange={handleChange}
+                // value={formData.confirmPassword}
                 type="password"
                 placeholder="Re-enter your password..."
                 required

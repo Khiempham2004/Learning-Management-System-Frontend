@@ -1,15 +1,15 @@
 import React from "react";
 import { BrowserRouter as Router, Route, Routes, useLocation } from "react-router-dom";
 import "bootstrap-icons/font/bootstrap-icons.css";
-import Navbar from "./components/Navbar";
-import Index from "./pages/Index";
-import Footer from "./components/Footer";
-import SignIn from "./pages/SignIn";
-import SignUp from "./pages/SignUp"; 
-import About from "./pages/About";
-import Course from "./pages/Course";
-import Blog from "./pages/Blog";
-import Contact from "./pages/Contact";
+import Navbar from "./components/Navbar.jsx";
+import Index from "./pages/Index.jsx";
+import Footer from "./components/Footer.jsx";
+import SignIn from "./pages/SignIn.jsx";
+import SignUp from "./pages/SignUp.jsx"; 
+import About from "./pages/About.jsx";
+import Course from "./pages/Course.jsx";
+import Blog from "./pages/Blog.jsx";
+import Contact from "./pages/Contact.jsx";
 
 const App = () => {
   const location = useLocation();
