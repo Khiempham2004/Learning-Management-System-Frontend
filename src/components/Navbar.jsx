@@ -40,19 +40,39 @@ const Navbar = () => {
 
           <ul className="hidden xl:flex gap-8 items-center ms-20 nav-menu">
             <li>
-              <Link to="/" className="font-semibold text-md">Home</Link>
+              <Link to="/" className="font-semibold text-md">
+                Home
+              </Link>
             </li>
             <li>
-              <Link to="/about" className="font-semibold text-md">About</Link>
+              <Link to="/about" className="font-semibold text-md">
+                About
+              </Link>
             </li>
             <li>
-              <Link to="/courses" className="font-semibold text-md">Courses</Link>
+              <Link to="/courses" className="font-semibold text-md">
+                Courses
+              </Link>
             </li>
             <li>
-              <Link to="/blog" className="font-semibold text-md">Blog</Link>
+              <Link to="/schedule" className="font-semibold text-md">
+                Schedule
+              </Link>
             </li>
             <li>
-              <Link to="/contact" className="font-semibold text-md">Contact</Link>
+              <Link to="/enrollment" className="font-semibold text-md">
+                Enrollment
+              </Link>
+            </li>
+            <li>
+              <Link to="/blog" className="font-semibold text-md">
+                Blog
+              </Link>
+            </li>
+            <li>
+              <Link to="/contact" className="font-semibold text-md">
+                Contact
+              </Link>
             </li>
           </ul>
         </div>
@@ -85,27 +105,59 @@ const Navbar = () => {
 
         <ul className="flex gap-6 items-start flex-col pt-10 w-full">
           <li className="w-full">
-            <Link to="/" className="font-bold text-gray-700 hover:text-[#006dca] transition-colors duration-300 chakrapetch-font uppercase text-2xl border-b border-gray-300 pb-2 w-full block">
+            <Link
+              to="/"
+              className="font-bold text-gray-700 hover:text-[#006dca] transition-colors duration-300 chakrapetch-font uppercase text-2xl border-b border-gray-300 pb-2 w-full block"
+            >
               Home
             </Link>
           </li>
           <li className="w-full">
-            <Link to="/about" className="font-bold text-gray-700 hover:text-[#006dca] transition-colors duration-300 chakrapetch-font uppercase text-2xl border-b border-gray-300 pb-2 w-full block">
+            <Link
+              to="/about"
+              className="font-bold text-gray-700 hover:text-[#006dca] transition-colors duration-300 chakrapetch-font uppercase text-2xl border-b border-gray-300 pb-2 w-full block"
+            >
               About
             </Link>
           </li>
           <li className="w-full">
-            <Link to="/courses" className="font-bold text-gray-700 hover:text-[#006dca] transition-colors duration-300 chakrapetch-font uppercase text-2xl border-b border-gray-300 pb-2 w-full block">
+            <Link
+              to="/courses"
+              className="font-bold text-gray-700 hover:text-[#006dca] transition-colors duration-300 chakrapetch-font uppercase text-2xl border-b border-gray-300 pb-2 w-full block"
+            >
               Courses
             </Link>
           </li>
           <li className="w-full">
-            <Link to="/blog" className="font-bold text-gray-700 hover:text-[#006dca] transition-colors duration-300 chakrapetch-font uppercase text-2xl border-b border-gray-300 pb-2 w-full block">
+            <Link
+              to="/schedule"
+              className="font-bold text-gray-700 hover:text-[#006dca] transition-colors duration-300 chakrapetch-font uppercase text-2xl border-b border-gray-300 pb-2 w-full block"
+            >
+              Schedule
+            </Link>
+          </li>
+          <li className="w-full">
+            <Link
+              to="/enrollment"
+              className="font-bold text-gray-700 hover:text-[#006dca] transition-colors duration-300 chakrapetch-font uppercase text-2xl border-b border-gray-300 pb-2 w-full block"
+            >
+              Enrollment
+            </Link>
+          </li>
+
+          <li className="w-full">
+            <Link
+              to="/blog"
+              className="font-bold text-gray-700 hover:text-[#006dca] transition-colors duration-300 chakrapetch-font uppercase text-2xl border-b border-gray-300 pb-2 w-full block"
+            >
               Blog
             </Link>
           </li>
           <li className="w-full">
-            <Link to="/contact" className="font-bold text-gray-700 hover:text-[#006dca] transition-colors duration-300 chakrapetch-font uppercase text-2xl border-b border-gray-300 pb-2 w-full block">
+            <Link
+              to="/contact"
+              className="font-bold text-gray-700 hover:text-[#006dca] transition-colors duration-300 chakrapetch-font uppercase text-2xl border-b border-gray-300 pb-2 w-full block"
+            >
               Contact
             </Link>
           </li>

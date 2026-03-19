@@ -17,6 +17,7 @@ const Course = () => {
   const categories = ["All", ...Object.keys(CoursesData.Courses)];
   const [activeCategory, setActiveCategory] = useState("All");
   const [sortBy, setSortBy] = useState("Newest");
+  // const [formData, setFormData] = useState([]);
 
   const getCourses = () => {
     let selectedCourses = [];
@@ -44,6 +45,17 @@ const Course = () => {
   const courses = getCourses();
 
   const totalCourse = Object.values(CoursesData.Courses).flat().length;
+
+  // const handleFormCourse = async(e) => {
+  //   e.preventDefualt();
+  //   try {
+  //     const res = await axios.get('');
+
+  //   } catch (error) {
+  //     console.log(error);
+  //     alert('Khong lay duoc khoa hoc')
+  //   }
+  // }
 
   return (
     <>

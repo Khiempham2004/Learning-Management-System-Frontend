@@ -205,20 +205,32 @@ const Footer = () => {
             <h3 className="text-[#222e48] font-semibold sora-font mb-3 text-xl">
               Subscribe Here
             </h3>
-            <p className="text-[#404a60] mb-6 text-sm">Enter your email address to register to our newsletter subscription</p>
+            <p className="text-[#404a60] mb-6 text-sm">
+              Enter your email address to register to our newsletter
+              subscription
+            </p>
             <div className="footer-btn flex relative">
-                <input type="email" placeholder="Email" className="w-full bg-white h-[45px] ps-5 rounded-full border-1 border-[#ebecef] outline-none"/>
-                <button className="absolute right-1 top-0.5 rounded-full bg-[#066dca] text-white h-[40px] w-[40px] flex justify-center items-center p-3 cursor-pointer">
-                    <FontAwesomeIcon icon={faPaperPlane} className="btn-icon" />
-                </button>
+              <input
+                type="email"
+                placeholder="Email"
+                className="w-full bg-white h-[45px] ps-5 rounded-full border-1 border-[#ebecef] outline-none"
+              />
+              <button className="absolute right-1 top-0.5 rounded-full bg-[#066dca] text-white h-[40px] w-[40px] flex justify-center items-center p-3 cursor-pointer">
+                <FontAwesomeIcon icon={faPaperPlane} className="btn-icon" />
+              </button>
             </div>
           </div>
         </div>
         <div className="border-t border-[#006dca] py-6">
-            <p className="text-center text-md text-[#404a60]">
-                © 2025 copyright All Rights Reserved-
-                <a href="https://amdadislam.netlify.app/" className="font-medium hover:text-[#006dca] transition-colors duration-300 ml-1">Developed By Amdad Islam</a> 
-            </p>
+          <p className="text-center text-md text-[#404a60]">
+            © 2025 copyright All Rights Reserved-
+            <a
+              href="https://amdadislam.netlify.app/"
+              className="font-medium hover:text-[#006dca] transition-colors duration-300 ml-1"
+            >
+              Developed By Amdad Islam
+            </a>
+          </p>
         </div>
       </div>
     </>

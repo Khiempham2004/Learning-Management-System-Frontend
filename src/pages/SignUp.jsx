@@ -32,7 +32,6 @@ const SignUp = () => {
 
   const handleSubmitApi = async (e) => {
     e.preventDefault();
-
     if (formData.password !== formData.confirmPassword) {
       alert("Password khong khop!");
       return;
@@ -43,6 +42,7 @@ const SignUp = () => {
         email: formData.email,
         password: formData.password,
         confirmPassword: formData.confirmPassword,
+        role: formData.role,
       });
       alert("SingUp tạo tài khoản thành công!");
       navigate("/signin");
@@ -134,6 +134,7 @@ const SignUp = () => {
                 onChange={handleChange}
                 // value={formData.name}
                 type="text"
+                name="ful name"
                 placeholder="Enter your name..."
                 required
                 className="h-[45px] border border-[#ebecef] bg-white ps-4 rounded-lg outline-none focus:ring-2 focus:ring-[#076dcd]"
@@ -149,6 +150,7 @@ const SignUp = () => {
                 onChange={handleChange}
                 // value={formData.email}
                 type="email"
+                name=" email"
                 placeholder="Enter your email..."
                 required
                 className="h-[45px] border border-[#ebecef] bg-white ps-4 rounded-lg outline-none focus:ring-2 focus:ring-[#076dcd]"
@@ -164,6 +166,7 @@ const SignUp = () => {
                 onChange={handleChange}
                 // value={formData.password}
                 type="password"
+                name="password"
                 placeholder="Enter your password..."
                 required
                 className="h-[45px] border border-[#ebecef] bg-white ps-4 rounded-lg outline-none focus:ring-2 focus:ring-[#076dcd]"
@@ -179,10 +182,25 @@ const SignUp = () => {
                 onChange={handleChange}
                 // value={formData.confirmPassword}
                 type="password"
+                name="confirm password"
                 placeholder="Re-enter your password..."
                 required
                 className="h-[45px] border border-[#ebecef] bg-white ps-4 rounded-lg outline-none focus:ring-2 focus:ring-[#076dcd]"
               />
+            </div>
+
+            <div className="mt-5 flex flex-col">
+              <label>Role</label>
+              <select
+                name="role"
+                value={formData.role}
+                onChange={handleChange}
+                className="h-[45px] border border-[#ebecef] bg-white ps-4 rounded-lg"
+              >
+                <option value="">Chọn role</option>
+                <option value="student">Student</option>
+                <option value="admin">Admin</option>
+              </select>
             </div>
 
             {/* Already have account */}

@@ -7,6 +7,7 @@ import element3 from "../../public/Images/element-03.png";
 import element4 from "../../public/Images/element-04.png";
 import element5 from "../../public/Images/element-05.png";
 
+import { Navigate, useNavigate } from "react-router-dom";
 import learningImage from "../../public/Images/learning_image.png";
 import { Link } from "react-router-dom";
 import { faHome } from "@fortawesome/free-regular-svg-icons";
@@ -16,6 +17,7 @@ const SignIn = () => {
     email: "",
     password: "",
   });
+  const navigate = useNavigate();
 
   const handleChange = (e) => {
     setFormData({
@@ -32,10 +34,17 @@ const SignIn = () => {
         password: formData.password,
       });
 
-      console.log(res.data);
-      alert("SingIn thành công!");
+      const user = res.data.user;
 
-      localStorage.setItem("token", res.data.token); //Lưu token
+      localStorage.setItem("token", res.data.token);
+      localStorage.setItem("user", JSON.stringify(user));
+
+      if (user.role === "admin") {
+        navigate("/admin");
+      } else {
+        navigate("/student");
+      }
+      alert("SingIn thành công!");
     } catch (error) {
       console.log(error);
       alert("Email hoặc Password sai");
@@ -95,12 +104,11 @@ const SignIn = () => {
       </div>
 
       <div className="px-[2%] lg:px-[12%] sm:px-[8%] py-[50px] lg:py-[80px] w-full flex flex-col lg:flex-row gap-10 justify-between items-center xl:gap-20 relative">
-        {/* Form Section */}
         <div className="lg:w-1/2 w-full">
           <form
             onSubmit={handleSubmitLogin}
-            // action=""
-            // method="post"
+            action=""
+            method="post"
             className="w-full bg-[#f3f9ff] border border-[#ebecef] p-10 rounded-2xl shadow-sm"
           >
             <h2 className="text-[#222e48] text-2xl lg:text-4xl font-semibold pb-2">
@@ -110,12 +118,12 @@ const SignIn = () => {
               Sign in to your account and join us
             </p>
 
-            {/* Email */}
             <div className="mt-6 flex flex-col">
               <label className="text-[#404a60] font-medium pb-2 text-sm lg:text-md">
                 Enter Email ID
               </label>
               <input
+                name="email"
                 onChange={handleChange}
                 type="email"
                 placeholder="Enter your email..."
@@ -124,12 +132,12 @@ const SignIn = () => {
               />
             </div>
 
-            {/* Password */}
             <div className="mt-5 flex flex-col">
               <label className="text-[#404a60] font-medium pb-2 text-sm lg:text-md">
                 Enter Your Password
               </label>
               <input
+                name="password"
                 onChange={handleChange}
                 type="password"
                 placeholder="Enter your password..."

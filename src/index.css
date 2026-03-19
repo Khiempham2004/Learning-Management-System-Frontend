@@ -30,15 +30,19 @@
 .sora-font {
   font-family: var(--Sora-font);
 }
+
 .poppins-font {
   font-family: var(--Poppins-font);
 }
+
 .inter-font {
   font-family: var(--Inter-font);
 }
+
 .chakrapetch-font {
   font-family: var(--ChakraPetch-font);
 }
+
 .unbounded-font {
   font-family: var(--Unbounded-font);
 }
@@ -50,21 +54,26 @@ body {
 .element1 {
   animation: roatation 8s linear infinite;
 }
+
 @keyframes roatation {
   0% {
     transform: rotate(0deg);
   }
+
   100% {
     transform: rotate(360deg);
   }
 }
+
 .element2 {
   animation: scalation 8s linear infinite;
 }
+
 @keyframes scalation {
   0% {
     transform: scale(1);
   }
+
   50% {
     transform: scale(0.5);
   }
@@ -73,13 +82,16 @@ body {
     transform: scale(1);
   }
 }
+
 .element3 {
   animation: walking 10s linear infinite;
 }
+
 @keyframes walking {
   0% {
     transform: translate(0px) rotate(0deg);
   }
+
   50% {
     transform: translate(100px) rotate(180deg);
   }
@@ -88,9 +100,11 @@ body {
     transform: translate(0px) rotate(360deg);
   }
 }
+
 .element4 {
   animation: walking 10s linear infinite;
 }
+
 .element5 {
   animation: scalation 8s linear infinite;
 }
@@ -155,11 +169,13 @@ body {
     width: 50%;
   }
 }
+
 @media screen and (max-width: 767.98px) {
   .sidebar {
     width: 75%;
   }
 }
+
 @media screen and (max-width: 575.98px) {
   .sidebar {
     width: 100%;
@@ -173,6 +189,7 @@ body {
   background-position: center center;
   background-size: cover;
 }
+
 .hero::after {
   content: "";
   position: absolute;
@@ -185,19 +202,21 @@ body {
   background-position: center center;
   background-size: cover;
 }
+
 @media screen and (max-width:767.98px) {
-    .hero::after{
-        height: 250px;
-    }
+  .hero::after {
+    height: 250px;
+  }
 }
 
 /* Feature Section */
 
-.feature{
+.feature {
   position: relative;
   background: #f3f9ff;
 }
-.feature::after{
+
+.feature::after {
   content: '';
   position: absolute;
   top: -50px;
@@ -213,23 +232,28 @@ body {
 .feature-item:hover .feature-icon img {
   animation: bounce 1s;
 }
-@keyframes  bounce {
-    0%,
-    20%,
-    53%,
-    100%{
-      transform: translateZ(0);
-    }
-    40%,
-    43%{
-      transform: translate3d(0, -30px, 0) scale(1.1);
-    }
-    80%{
-      transform: translateZ(0) scaleY(0.95);
-    }
-    90%{
-      transform: translate3d(0, -4px, 0) scaleY(1.02);
-    }
+
+@keyframes bounce {
+
+  0%,
+  20%,
+  53%,
+  100% {
+    transform: translateZ(0);
+  }
+
+  40%,
+  43% {
+    transform: translate3d(0, -30px, 0) scale(1.1);
+  }
+
+  80% {
+    transform: translateZ(0) scaleY(0.95);
+  }
+
+  90% {
+    transform: translate3d(0, -4px, 0) scaleY(1.02);
+  }
 }
 
 .feature-wrapper {
@@ -238,7 +262,7 @@ body {
 
 /* Our Achievements */
 
-.our-achievements::after{
+.our-achievements::after {
   content: '';
   position: absolute;
   top: -250px;
@@ -247,24 +271,29 @@ body {
   height: 250px;
   background-image: url(../public/Images/cloud-shap-img1.png);
 }
+
 .achievements-item:hover .achievements-icon i {
   animation: wobble 1s ease-in-out;
 }
 
 @keyframes wobble {
-  0%{
+  0% {
     transform: translateZ(0);
   }
-  15%{
+
+  15% {
     transform: translate3d(-25%, 0, 0) rotate(-5deg);
   }
-  30%{
+
+  30% {
     transform: translate3d(20%, 0, 0) rotate(3deg);
   }
-  45%{
+
+  45% {
     transform: translate3d(-15%, 0, 0) rotate(-3deg);
   }
-  75%{
+
+  75% {
     transform: translate3d(-5%, 0, 0) rotate(-1deg);
   }
 
@@ -291,7 +320,7 @@ body {
 
 /* why-choose-us */
 
-.why-choose-us::after{
+.why-choose-us::after {
   content: '';
   position: absolute;
   top: -250px;
@@ -301,7 +330,7 @@ body {
   /* background-image: url(../public/Images/cloud-shap-img1.png); */
   /* background-repeat: no-repeat;
   background-position: center center;
-  background-size: cover; */ 
+  background-size: cover; */
 }
 
 /* Articles */
@@ -309,7 +338,8 @@ body {
 .articles {
   position: relative;
 }
-.articles::after{
+
+.articles::after {
   content: '';
   position: absolute;
   top: -100px;
@@ -321,17 +351,18 @@ body {
 }
 
 @media screen and (max-width:991.98px) {
-  .articles::after{
+  .articles::after {
     top: -78px;
     height: 250px;
   }
 }
 
 /* Contact page */
-.user-image img{
+.user-image img {
   margin: 0 -10px;
 }
-.contact::after{
+
+.contact::after {
   content: '';
   position: absolute;
   top: 0;
