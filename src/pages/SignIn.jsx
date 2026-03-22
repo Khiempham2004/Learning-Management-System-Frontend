@@ -28,18 +28,20 @@ const SignIn = () => {
 
   const handleSubmitLogin = async (e) => {
     e.preventDefault();
+
     try {
       const res = await axios.post("http://localhost:3000/api/user/login", {
         email: formData.email,
         password: formData.password,
       });
+      console.log("Data login : ", res.data);
 
-      const user = res.data.user;
+      const user = res.data.newUser;
 
       localStorage.setItem("token", res.data.token);
       localStorage.setItem("user", JSON.stringify(user));
 
-      if (user.role === "admin") {
+      if (user?.role === "admin") {
         navigate("/admin");
       } else {
         navigate("/student");

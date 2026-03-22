@@ -19,9 +19,9 @@ const SignUp = () => {
     confirmPassword: "",
     role: "",
   });
-  console.log("formData", formData);
+  // console.log("formData", formData);
 
-  const navigate = useNavigate("");
+  const navigate = useNavigate();
 
   const handleChange = (event) => {
     setFormData({
@@ -32,21 +32,25 @@ const SignUp = () => {
 
   const handleSubmitApi = async (e) => {
     e.preventDefault();
+
     if (formData.password !== formData.confirmPassword) {
       alert("Password khong khop!");
       return;
     }
+
     try {
       const res = await axios.post("http://localhost:3000/api/user/register", {
         name: formData.name,
         email: formData.email,
         password: formData.password,
         confirmPassword: formData.confirmPassword,
-        role: formData.role,
+        role: formData.role || "student",
       });
+      // console.log(res.data);
+
       alert("SingUp tạo tài khoản thành công!");
       navigate("/signin");
-      console.log(res.data);
+      console.log(res.data.newUser);
     } catch (error) {
       console.log(error);
       alert("SingUp tạo tài khoản thất bại!");
@@ -134,7 +138,7 @@ const SignUp = () => {
                 onChange={handleChange}
                 // value={formData.name}
                 type="text"
-                name="ful name"
+                name="name"
                 placeholder="Enter your name..."
                 required
                 className="h-[45px] border border-[#ebecef] bg-white ps-4 rounded-lg outline-none focus:ring-2 focus:ring-[#076dcd]"
@@ -150,7 +154,7 @@ const SignUp = () => {
                 onChange={handleChange}
                 // value={formData.email}
                 type="email"
-                name=" email"
+                name="email"
                 placeholder="Enter your email..."
                 required
                 className="h-[45px] border border-[#ebecef] bg-white ps-4 rounded-lg outline-none focus:ring-2 focus:ring-[#076dcd]"
@@ -182,7 +186,7 @@ const SignUp = () => {
                 onChange={handleChange}
                 // value={formData.confirmPassword}
                 type="password"
-                name="confirm password"
+                name="confirmPassword"
                 placeholder="Re-enter your password..."
                 required
                 className="h-[45px] border border-[#ebecef] bg-white ps-4 rounded-lg outline-none focus:ring-2 focus:ring-[#076dcd]"
@@ -199,7 +203,7 @@ const SignUp = () => {
               >
                 <option value="">Chọn role</option>
                 <option value="student">Student</option>
-                <option value="admin">Admin</option>
+                <option value="admin">ADMIN</option>
               </select>
             </div>
 

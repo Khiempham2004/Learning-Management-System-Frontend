@@ -17,10 +17,8 @@ import Blog from "./pages/Blog.jsx";
 import Contact from "./pages/Contact.jsx";
 import Schedule from "./pages/Schedule.jsx";
 import Enrollment from "./pages/Enrollment.jsx";
-import AdminDashboard from "./pages/DashBoard/adminDashboard.jsx";
-import ProtectedRoute from "./pages/route/ProtectedRoute.jsx";
-import AdminRoute from "./pages/route/AdminRoute.jsx";
 import Student from "./pages/Student.jsx";
+import AdminDashboard from "./pages/DashBoard/AdminDashboard.jsx";
 
 const App = () => {
   const location = useLocation();
@@ -31,9 +29,10 @@ const App = () => {
       <div className={isHome ? "home-page" : ""}>
         <Navbar />
         <Routes>
+          {/* Client */}
           <Route path="/" element={<Index />} />
-          <Route path="/signin" element={<SignIn />} />
-
+          <Route path="/courses" element={<Course />} />
+          <Route path="/admin" element={<AdminDashboard />} />
           <Route
             path="/student"
             element={
@@ -42,18 +41,10 @@ const App = () => {
               /* </ProtectedRoute> */
             }
           />
-          <Route
-            path="/admin"
-            element={
-              // <AdminRoute>
-              <AdminDashboard />
-              // </AdminRoute>
-            }
-          />
 
+          <Route path="/signin" element={<SignIn />} />
           <Route path="/signup" element={<SignUp />} />
           <Route path="/About" element={<About />} />
-          <Route path="/courses" element={<Course />} />
           <Route path="/schedule" element={<Schedule />} />
           <Route path="/enrollment" element={<Enrollment />} />
           <Route path="/blog" element={<Blog />} />

@@ -1,8 +1,8 @@
 import React from "react";
 import { motion } from "framer-motion";
-const Student = () => {
-  //   const user = JSON.parse(localStorage.getItem("user"));
+import { Link } from "react-router-dom";
 
+const Student = () => {
   const starts = [
     { title: "Enrolled Courses", value: 4, color: "text-blue-500" },
     { title: "Completed Lessons", value: 32, color: "text-green-500" },
@@ -17,19 +17,28 @@ const Student = () => {
 
   return (
     <div>
-      <div className="min-h-screen bg-[#f3f6fb] flex" >
+      <div className="min-h-screen bg-[#f3f6fb] flex">
         <div className="w-64 bg-white shadow-xl p-6 hidden md:block">
           <h2 className="text-2xl font-bold mb-8 text-blue-600"></h2>
-          <ul className="space-y-4 top-6 text-gray-600">
-            <li className="hover:text-blue-500 cursor-pointer">Dashboard</li>
+          <ul className="space-y-4 top-6 text-gray-600 mt-24 flex flex-col gap-4 text-xl">
+            <Link to='/'>
+              <li className="hover:text-blue-500 cursor-pointer">Dashboard</li>
+            </Link>
+
+            <Link to='/courses'>
             <li className="hover:text-blue-500 cursor-pointer">My Courses</li>
+            </Link>
+            <Link to='/schedule'>
             <li className="hover:text-blue-500 cursor-pointer">Schedule</li>
-            <li className="hover:text-blue-500 cursor-pointer">Certificates</li>
+            </Link>
+            <Link to='/enrollment'>
+            <li className="hover:text-blue-500 cursor-pointer">Enrollment</li>
+            </Link>
           </ul>
         </div>
 
         <div className="flex-1 p-20 ">
-          <div className="flex justify-between items-center mb-6">
+          <div className="flex justify-between items-center mb-6 mt-8">
             <h1 className="text-3xl font-bold">Student Dashboard</h1>
             <div className="w-10 h-10 bg-gray-200 rounded-full"></div>
           </div>

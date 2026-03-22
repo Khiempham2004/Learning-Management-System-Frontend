@@ -1,7 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-
 const AdminDashboard = () => {
   const starts = [
     { title: "Enrolled Courses", value: 4, color: "text-blue-500" },
@@ -14,15 +13,17 @@ const AdminDashboard = () => {
     { name: "React JS Course", progress: 60 },
     { name: "NodeJS API", progress: 40 },
   ];
+
   return (
     <div>
       <div className="min-h-screen bg-[#f3f6fb] flex">
         <div className="w-64 bg-white shadow-xl p-6 hidden md:block">
-          <h2 className="text-2xl font-bold mb-18 text-blue-600"></h2>
-          <ul className="space-y-8 top-6 text-gray-600 mt-24 flex flex-col gap-4 text-xl">
-            <Link to="/">
-              <li className="hover:text-blue-500 cursor-pointer">Dashboard</li>
+          <h2 className="text-2xl font-bold mb-8 text-blue-600"></h2>
+          <ul className="space-y-4 top-6 text-gray-600 mt-24 flex flex-col gap-4 text-xl">
+            <Link to="/admin">
+              <li className="hover:text-blue-500 cursor-pointer">Admin Dashboard</li>
             </Link>
+
             <Link to="/courses">
               <li className="hover:text-blue-500 cursor-pointer">My Courses</li>
             </Link>
@@ -35,9 +36,9 @@ const AdminDashboard = () => {
           </ul>
         </div>
 
-        <div className="flex-1 p-12 mt-16 ">
-          <div className="flex justify-between items-center mb-6">
-            <h1 className="text-3xl font-bold">Admin Dashboard</h1>
+        <div className="flex-1 p-20 ">
+          <div className="flex justify-between items-center mb-6 mt-8">
+            <h1 className="text-3xl font-bold">Student Dashboard</h1>
             <div className="w-10 h-10 bg-gray-200 rounded-full"></div>
           </div>
 
