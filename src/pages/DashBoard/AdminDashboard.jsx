@@ -21,7 +21,9 @@ const AdminDashboard = () => {
           <h2 className="text-2xl font-bold mb-8 text-blue-600"></h2>
           <ul className="space-y-4 top-6 text-gray-600 mt-24 flex flex-col gap-4 text-xl">
             <Link to="/admin">
-              <li className="hover:text-blue-500 cursor-pointer">Admin Dashboard</li>
+              <li className="hover:text-blue-500 cursor-pointer">
+                Admin Dashboard
+              </li>
             </Link>
 
             <Link to="/courses">
